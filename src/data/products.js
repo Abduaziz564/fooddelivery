@@ -1,0 +1,356 @@
+import { img } from './restaurants'
+
+const r = (id, user, rating, comment, date) => ({ id, user, rating, comment, date })
+
+export const initialProducts = [
+  {
+    id: 'p1', name: 'Classic Cheeseburger', nameUz: 'Klassik Chizburger', nameRu: 'Классический Чизбургер',
+    description: 'Juicy beef patty, melted cheddar, lettuce, tomato and signature sauce in a toasted brioche bun.',
+    category: 'Burgers', restaurantId: 'r1', price: 59000, oldPrice: 69000,
+    image: img('1568901346375-23c9450c58cd'), rating: 4.9, reviewsCount: 312, prepTime: '20 min', badge: 'Bestseller', popular: true,
+    reviews: [r('rv1', 'Aziz K.', 5, 'Eng mazali burger, go`shti shirali!', '2026-11-12'), r('rv2', 'Malika T.', 5, 'Fast delivery and still hot.', '2026-11-20')],
+  },
+  {
+    id: 'p2', name: 'Double Smash Burger', nameUz: 'Qo`shma Smash Burger', nameRu: 'Двойной Смэш Бургер',
+    description: 'Two seared beef patties, double cheddar, caramelized onions and smoky BBQ sauce.',
+    category: 'Burgers', restaurantId: 'r1', price: 79000, oldPrice: null,
+    image: img('1550547660-d9450f859349'), rating: 4.8, reviewsCount: 245, prepTime: '25 min', badge: 'Chef Pick', popular: true,
+    reviews: [r('rv3', 'Sardor B.', 5, 'Perfect portion, worth every sum.', '2026-11-15')],
+  },
+  {
+    id: 'p3', name: 'Crispy Chicken Burger', nameUz: 'Qarsillagan Tovuq Burger', nameRu: 'Хрустящий Куриный Бургер',
+    description: 'Golden buttermilk fried chicken, coleslaw, pickles and spicy mayo.',
+    category: 'Burgers', restaurantId: 'r1', price: 54000, oldPrice: null,
+    image: img('1586190848861-99aa4a171e90'), rating: 4.7, reviewsCount: 178, prepTime: '18 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p4', name: 'Truffle Mushroom Burger', nameUz: 'Trufel Qo`ziqorin Burger', nameRu: 'Бургер с Трюфелем',
+    description: 'Beef patty, sautéed mushrooms, swiss cheese and truffle aioli.',
+    category: 'Burgers', restaurantId: 'r1', price: 89000, oldPrice: 99000,
+    image: img('1571091718767-18b5b1457add'), rating: 4.9, reviewsCount: 96, prepTime: '25 min', badge: 'New', popular: false,
+    reviews: [r('rv4', 'Dilnoza R.', 5, 'Very rich flavor, highly recommend.', '2026-12-01')],
+  },
+  {
+    id: 'p5', name: 'Pepperoni Pizza', nameUz: 'Pepperoni Pitsa', nameRu: 'Пицца Пепперони',
+    description: 'Tomato sauce, mozzarella, spicy pepperoni and Italian herbs on thin crispy crust.',
+    category: 'Pizza', restaurantId: 'r2', price: 95000, oldPrice: 110000,
+    image: img('1565299624946-b28f40a0ae38'), rating: 4.9, reviewsCount: 410, prepTime: '25 min', badge: 'Bestseller', popular: true,
+    reviews: [r('rv5', 'Bobur A.', 5, 'Haqiqiy italyan pitsasi!', '2026-11-28')],
+  },
+  {
+    id: 'p6', name: 'Margherita Pizza', nameUz: 'Margarita Pitsa', nameRu: 'Пицца Маргарита',
+    description: 'San Marzano tomatoes, fresh mozzarella, basil leaves and extra virgin olive oil.',
+    category: 'Pizza', restaurantId: 'r2', price: 78000, oldPrice: null,
+    image: img('1574071318508-1cdbab80d002'), rating: 4.8, reviewsCount: 290, prepTime: '22 min', badge: null, popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p7', name: 'Four Cheese Pizza', nameUz: 'To`rt Pishloq Pitsa', nameRu: 'Пицца Четыре Сыра',
+    description: 'Mozzarella, gorgonzola, parmesan and ricotta with a drizzle of honey.',
+    category: 'Pizza', restaurantId: 'r2', price: 105000, oldPrice: null,
+    image: img('1513104890138-7c749659a591'), rating: 4.7, reviewsCount: 134, prepTime: '28 min', badge: 'Chef Pick', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p8', name: 'Toshkent Plov', nameUz: 'Toshkent Palovi', nameRu: 'Ташкентский Плов',
+    description: 'Fragrant rice with tender lamb, carrots, chickpeas and cumin, served with fresh salad.',
+    category: 'Uzbek', restaurantId: 'r3', price: 65000, oldPrice: 75000,
+    image: img('1563379926898-05f4575a45d8'), rating: 5.0, reviewsCount: 690, prepTime: '20 min', badge: 'Bestseller', popular: true,
+    reviews: [r('rv6', 'Otabek S.', 5, 'Uy palovidek, ajoyib!', '2026-12-02'), r('rv7', 'Nodira M.', 5, 'Best plov in town.', '2026-12-10')],
+  },
+  {
+    id: 'p9', name: 'Lamb Shashlik', nameUz: 'Qo`y Shashligi', nameRu: 'Шашлык из Баранины',
+    description: 'Charcoal-grilled marinated lamb skewers with sumac onions and lavash.',
+    category: 'Uzbek', restaurantId: 'r3', price: 85000, oldPrice: null,
+    image: img('1544025162-d76694265947'), rating: 4.9, reviewsCount: 340, prepTime: '30 min', badge: 'Popular', popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p10', name: 'Manty with Beef', nameUz: 'Manti', nameRu: 'Манты с Говядиной',
+    description: 'Steamed hand-folded dumplings filled with spiced beef and pumpkin, 5 pcs.',
+    category: 'Uzbek', restaurantId: 'r3', price: 48000, oldPrice: null,
+    image: img('1496116218417-1a781b1c416c'), rating: 4.8, reviewsCount: 221, prepTime: '25 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p11', name: 'Samsa with Lamb', nameUz: 'Qo`y Somsasi', nameRu: 'Самса с Бараниной',
+    description: 'Flaky baked pastry stuffed with juicy minced lamb, onion and black pepper.',
+    category: 'Uzbek', restaurantId: 'r3', price: 28000, oldPrice: null,
+    image: img('1601050690597-df0568f70950'), rating: 4.7, reviewsCount: 188, prepTime: '15 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p12', name: 'Fresh Lepyoshka', nameUz: 'Issiq Lepyoshka', nameRu: 'Свежий Лепёшка',
+    description: 'Traditional round Tandoor bread, baked crispy and served warm.',
+    category: 'Uzbek', restaurantId: 'r3', price: 12000, oldPrice: null,
+    image: img('1509440159596-0249088772ff'), rating: 4.9, reviewsCount: 412, prepTime: '10 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p13', name: 'Chicken Shawarma Lavash', nameUz: 'Tovuq Shaurma Lavash', nameRu: 'Шаурма с Курицей в Лаваше',
+    description: 'Thin lavash wrapped around spit-roasted chicken, garlic sauce, tomatoes and pickles.',
+    category: 'Asian', restaurantId: 'r4', price: 38000, oldPrice: 45000,
+    image: img('1529006557810-274b9b2fc783'), rating: 4.8, reviewsCount: 520, prepTime: '15 min', badge: 'Bestseller', popular: true,
+    reviews: [r('rv8', 'Jasur N.', 5, 'Tez va juda mazali!', '2026-11-30')],
+  },
+  {
+    id: 'p14', name: 'Beef Shawarma', nameUz: 'Mol Go`shti Shaurma', nameRu: 'Шаурма с Говядиной',
+    description: 'Grilled beef, tahini, fresh herbs and grilled vegetables in warm lavash.',
+    category: 'Asian', restaurantId: 'r4', price: 45000, oldPrice: null,
+    image: img('1626700051175-6818013e1d4f'), rating: 4.7, reviewsCount: 267, prepTime: '18 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p15', name: 'Chicken Wings (8 pcs)', nameUz: 'Tovuq Qanotlari', nameRu: 'Куриные Крылышки',
+    description: 'Crispy glazed buffalo wings served with creamy ranch dip.',
+    category: 'Sides', restaurantId: 'r1', price: 52000, oldPrice: 60000,
+    image: img('1567620832903-9fc6debc209f'), rating: 4.8, reviewsCount: 301, prepTime: '20 min', badge: 'Popular', popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p16', name: 'Golden French Fries', nameUz: 'Qarsillagan Kartoshka', nameRu: 'Картофель Фри',
+    description: 'Hand-cut crispy fries with sea salt and house cheese dip.',
+    category: 'Sides', restaurantId: 'r1', price: 24000, oldPrice: null,
+    image: img('1573080496219-bb080dd4f877'), rating: 4.6, reviewsCount: 289, prepTime: '12 min', badge: null, popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p17', name: 'Philadelphia Roll', nameUz: 'Filadelfiya Roll', nameRu: 'Ролл Филадельфия',
+    description: 'Fresh salmon, cream cheese and cucumber wrapped in sushi rice and nori, 8 pcs.',
+    category: 'Asian', restaurantId: 'r5', price: 115000, oldPrice: 130000,
+    image: img('1579871494447-9811cf80d66c'), rating: 4.9, reviewsCount: 198, prepTime: '25 min', badge: 'Chef Pick', popular: true,
+    reviews: [r('rv9', 'Kamola D.', 5, 'Fresh salmon, beautifully packed.', '2026-12-05')],
+  },
+  {
+    id: 'p18', name: 'Sushi Set Sakura', nameUz: 'Sakura Sushi To`plami', nameRu: 'Сет Суши Сакура',
+    description: 'Assorted nigiri, maki and uramaki — 24 pieces for sharing.',
+    category: 'Asian', restaurantId: 'r5', price: 225000, oldPrice: 260000,
+    image: img('1553621042-f6e147245754'), rating: 4.9, reviewsCount: 142, prepTime: '35 min', badge: 'Bestseller', popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p19', name: 'Chicken Ramen', nameUz: 'Tovuq Ramen', nameRu: 'Рамен с Курицей',
+    description: 'Rich 12-hour broth, wheat noodles, soft-boiled egg, chicken and spring onions.',
+    category: 'Asian', restaurantId: 'r5', price: 72000, oldPrice: null,
+    image: img('1569718212165-3a8278d5f624'), rating: 4.7, reviewsCount: 116, prepTime: '25 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p20', name: 'Tom Yum Soup', nameUz: 'Tom Yum Shorva', nameRu: 'Суп Том Ям',
+    description: 'Spicy and sour Thai soup with shrimp, mushrooms, lemongrass and coconut milk.',
+    category: 'Asian', restaurantId: 'r5', price: 68000, oldPrice: null,
+    image: img('1547592166-23ac45744acd'), rating: 4.6, reviewsCount: 88, prepTime: '22 min', badge: 'New', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p21', name: 'Coca-Cola 0.5L', nameUz: 'Koka-Kola 0.5L', nameRu: 'Кока-Кола 0.5Л',
+    description: 'Ice-cold classic Coca-Cola served chilled.',
+    category: 'Drinks', restaurantId: 'r6', price: 18000, oldPrice: null,
+    image: img('1554866585-cd94860890b7'), rating: 4.8, reviewsCount: 460, prepTime: '5 min', badge: null, popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p22', name: 'Fresh Orange Juice', nameUz: 'Yangi Siqilgan Apelsin Sharbati', nameRu: 'Свежий Апельсиновый Сок',
+    description: '100% freshly squeezed oranges, no sugar added, 350 ml.',
+    category: 'Drinks', restaurantId: 'r6', price: 27000, oldPrice: 32000,
+    image: img('1600271886742-f049cd451bba'), rating: 4.9, reviewsCount: 233, prepTime: '8 min', badge: 'Fresh', popular: true,
+    reviews: [],
+  },
+  {
+    id: 'p23', name: 'Strawberry Smoothie', nameUz: 'Qulupnay Smoothie', nameRu: 'Клубничный Смузи',
+    description: 'Creamy blended strawberries, yogurt and a touch of honey.',
+    category: 'Drinks', restaurantId: 'r6', price: 32000, oldPrice: null,
+    image: img('1546173159-315724a31696'), rating: 4.7, reviewsCount: 152, prepTime: '8 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p24', name: 'Cappuccino', nameUz: 'Kapuchino', nameRu: 'Капучино',
+    description: 'Double espresso with velvety steamed milk and cocoa dusting.',
+    category: 'Drinks', restaurantId: 'r6', price: 26000, oldPrice: null,
+    image: img('1509042239860-f550ce710b93'), rating: 4.8, reviewsCount: 195, prepTime: '7 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p25', name: 'Chocolate Cake', nameUz: 'Shokolad Torti', nameRu: 'Шоколадный Торт',
+    description: 'Rich Belgian chocolate sponge with ganache and hazelnut crunch.',
+    category: 'Desserts', restaurantId: 'r6', price: 39000, oldPrice: 45000,
+    image: img('1578985545062-69928b1d9587'), rating: 4.9, reviewsCount: 274, prepTime: '10 min', badge: 'Bestseller', popular: true,
+    reviews: [r('rv10', 'Sevara H.', 5, 'Juda shirin va mazali!', '2026-12-08')],
+  },
+  {
+    id: 'p26', name: 'Glazed Donut Box (4 pcs)', nameUz: 'Donut Qutisi (4 dona)', nameRu: 'Набор Пончиков (4 шт)',
+    description: 'Assorted fluffy donuts with chocolate, strawberry, caramel and vanilla glaze.',
+    category: 'Desserts', restaurantId: 'r6', price: 44000, oldPrice: null,
+    image: img('1551024506-0bccd828d307'), rating: 4.7, reviewsCount: 163, prepTime: '10 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p27', name: 'Tiramisu', nameUz: 'Tiramisu', nameRu: 'Тирамису',
+    description: 'Classic espresso-soaked ladyfingers layered with mascarpone cream.',
+    category: 'Desserts', restaurantId: 'r6', price: 42000, oldPrice: null,
+    image: img('1563805042-7684c019e1cb'), rating: 4.8, reviewsCount: 129, prepTime: '10 min', badge: 'Chef Pick', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p28', name: 'Vanilla Ice Cream', nameUz: 'Vanilli Muzqaymoq', nameRu: 'Ванильное Мороженое',
+    description: 'Creamy Madagascar vanilla bean ice cream with chocolate sauce.',
+    category: 'Desserts', restaurantId: 'r6', price: 22000, oldPrice: null,
+    image: img('1563805042-7684c019e1cb'), rating: 4.5, reviewsCount: 94, prepTime: '5 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p29', name: 'Fresh Garden Salad', nameUz: 'Yangi Sabzavot Salati', nameRu: 'Свежий Овощной Салат',
+    description: 'Crisp lettuce, cherry tomatoes, cucumber, avocado and lemon-olive dressing.',
+    category: 'Sides', restaurantId: 'r4', price: 34000, oldPrice: null,
+    image: img('1512621776951-a57141f2eefd'), rating: 4.6, reviewsCount: 112, prepTime: '10 min', badge: 'Fresh', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p30', name: 'Onion Rings (8 pcs)', nameUz: 'Piyoz Halqalari', nameRu: 'Луковые Кольца',
+    description: 'Beer-battered crispy onion rings with smoky dip.',
+    category: 'Sides', restaurantId: 'r1', price: 28000, oldPrice: null,
+    image: img('1639020894364-fc1235407518'), rating: 4.5, reviewsCount: 78, prepTime: '12 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p31', name: 'BBQ Chicken Pizza', nameUz: 'BBQ Tovuq Pitsa', nameRu: 'Пицца BBQ с Курицей',
+    description: 'Smoky BBQ base, grilled chicken, red onion, mozzarella and cilantro.',
+    category: 'Pizza', restaurantId: 'r2', price: 99000, oldPrice: null,
+    image: img('1604382354936-07c5d9983bd3'), rating: 4.7, reviewsCount: 187, prepTime: '28 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p32', name: 'Bukhara Lagman', nameUz: 'Buxoro Lagmon', nameRu: 'Бухарский Лагман',
+    description: 'Hand-pulled noodles stir-fried with beef, bell peppers and tomatoes.',
+    category: 'Uzbek', restaurantId: 'r3', price: 62000, oldPrice: null,
+    image: img('1555120926-cee947234fde'), rating: 4.8, reviewsCount: 204, prepTime: '25 min', badge: 'Popular', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p33', name: 'Falafel Wrap', nameUz: 'Falafel O`rami', nameRu: 'Фалафель в Лаваше',
+    description: 'Crispy chickpea falafel, hummus, tahini and fresh veggies in lavash.',
+    category: 'Asian', restaurantId: 'r4', price: 36000, oldPrice: null,
+    image: img('1561651823-34feb02250e4'), rating: 4.6, reviewsCount: 131, prepTime: '15 min', badge: 'Veggie', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p34', name: 'California Roll', nameUz: 'Kaliforniya Roll', nameRu: 'Ролл Калифорния',
+    description: 'Crab, avocado and cucumber rolled with sesame outside, 8 pcs.',
+    category: 'Asian', restaurantId: 'r5', price: 89000, oldPrice: null,
+    image: img('1619873440052-2e06c643e7ba'), rating: 4.7, reviewsCount: 156, prepTime: '20 min', badge: null, popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p35', name: 'Lemonade Mint 0.5L', nameUz: 'Yalpizli Limonad', nameRu: 'Лимонад с Мятой',
+    description: 'Homemade lemon, fresh mint and sparkling water, lightly sweetened.',
+    category: 'Drinks', restaurantId: 'r6', price: 22000, oldPrice: null,
+    image: img('1513558161293-cdaf765ed2fd'), rating: 4.8, reviewsCount: 142, prepTime: '5 min', badge: 'Fresh', popular: false,
+    reviews: [],
+  },
+  {
+    id: 'p36', name: 'Brownie with Nuts', nameUz: 'Yong`oqli Brownie', nameRu: 'Брауни с Орехами',
+    description: 'Fudgy dark chocolate brownie topped with roasted walnuts.',
+    category: 'Desserts', restaurantId: 'r6', price: 29000, oldPrice: 34000,
+    image: img('1606313564200-e75d5e30476c'), rating: 4.8, reviewsCount: 173, prepTime: '8 min', badge: null, popular: false,
+    reviews: [],
+  },
+]
+
+export const initialBanners = [
+  {
+    id: 'b1',
+    title: 'Craving something delicious?',
+    subtitle: 'Fresh from the kitchen to your door in 30 minutes. Use FOOD20 for 20% off your first order.',
+    cta: 'Explore menu',
+    link: '/products',
+    image: img('1504674900247-0877df9cc836', 1400),
+    badge: 'Fastest Delivery in Town',
+    active: true,
+  },
+  {
+    id: 'b2',
+    title: 'Taste of Tashkent, delivered',
+    subtitle: 'Authentic plov, shashlik and samsa from the city’s favorite local kitchens.',
+    cta: 'Discover Uzbek food',
+    link: '/restaurants/r3',
+    image: img('1563379926898-05f4575a45d8', 1400),
+    badge: 'Local Favorites',
+    active: true,
+  },
+]
+
+export const initialPromos = [
+  { id: 'pm1', code: 'FOOD20', type: 'percent', value: 20, minOrder: 50000, maxDiscount: 50000, expiresAt: '2027-12-31', active: true, description: '20% off orders over 50 000 so‘m' },
+  { id: 'pm2', code: 'EXPRESS15', type: 'percent', value: 15, minOrder: 80000, maxDiscount: 60000, expiresAt: '2027-12-31', active: true, description: '15% off orders over 80 000 so‘m' },
+  { id: 'pm3', code: 'WELCOME30', type: 'fixed', value: 30000, minOrder: 100000, maxDiscount: 30000, expiresAt: '2027-12-31', active: true, description: '30 000 so‘m off orders over 100 000 so‘m' },
+]
+
+export const initialDemoUsers = [
+  {
+    id: 'u1', name: 'Aziz Karimov', email: 'user@foodexpress.uz', role: 'customer',
+    phone: '+998 90 123 45 67', address: 'Amir Temur Avenue 14, Tashkent',
+    cashback: 12500, blocked: false, createdAt: '2026-08-10', passwordHash: 2414391204,
+  },
+  {
+    id: 'u2', name: 'FoodExpress Admin', email: 'admin@foodexpress.uz', role: 'admin',
+    phone: '+998 71 200 00 00', address: 'Tashkent, Uzbekistan',
+    cashback: 0, blocked: false, createdAt: '2026-01-01', passwordHash: 2789164506,
+  },
+  {
+    id: 'u3', name: 'Malika Tursunova', email: 'malika@example.uz', role: 'customer',
+    phone: '+998 93 456 78 90', address: 'Yunusabad District 12, Tashkent',
+    cashback: 4800, blocked: false, createdAt: '2026-09-15', passwordHash: 0,
+  },
+  {
+    id: 'u4', name: 'Sardor Bekov', email: 'sardor@example.uz', role: 'customer',
+    phone: '+998 99 321 65 43', address: 'Mirzo Ulugbek Street 7, Tashkent',
+    cashback: 2300, blocked: false, createdAt: '2026-10-02', passwordHash: 0,
+  },
+]
+
+export const initialDemoOrders = [
+  {
+    id: 'FE-1042', userId: 'u1', customerName: 'Aziz Karimov', phone: '+998 90 123 45 67',
+    address: 'Amir Temur Avenue 14, Tashkent', items: [
+      { productId: 'p1', name: 'Classic Cheeseburger', price: 59000, quantity: 2, image: img('1568901346375-23c9450c58cd') },
+      { productId: 'p16', name: 'Golden French Fries', price: 24000, quantity: 1, image: img('1573080496219-bb080dd4f877') },
+    ],
+    subtotal: 142000, discount: 0, deliveryFee: 12000, total: 154000, cashbackEarned: 7700,
+    promoCode: '', paymentMethod: 'card', status: 'Delivered', createdAt: '2026-12-20T14:25:00.000Z', updatedAt: '2026-12-20T15:05:00.000Z',
+  },
+  {
+    id: 'FE-1043', userId: 'u3', customerName: 'Malika Tursunova', phone: '+998 93 456 78 90',
+    address: 'Yunusabad District 12, Tashkent', items: [
+      { productId: 'p5', name: 'Pepperoni Pizza', price: 95000, quantity: 1, image: img('1565299624946-b28f40a0ae38') },
+      { productId: 'p21', name: 'Coca-Cola 0.5L', price: 18000, quantity: 2, image: img('1554866585-cd94860890b7') },
+    ],
+    subtotal: 131000, discount: 20000, deliveryFee: 15000, total: 126000, cashbackEarned: 6300,
+    promoCode: 'FOOD20', paymentMethod: 'cash', status: 'Preparing', createdAt: '2026-12-22T11:10:00.000Z', updatedAt: '2026-12-22T11:15:00.000Z',
+  },
+  {
+    id: 'FE-1044', userId: 'u4', customerName: 'Sardor Bekov', phone: '+998 99 321 65 43',
+    address: 'Mirzo Ulugbek Street 7, Tashkent', items: [
+      { productId: 'p8', name: 'Toshkent Plov', price: 65000, quantity: 2, image: img('1563379926898-05f4575a45d8') },
+    ],
+    subtotal: 130000, discount: 0, deliveryFee: 10000, total: 140000, cashbackEarned: 7000,
+    promoCode: '', paymentMethod: 'card', status: 'Pending', createdAt: '2026-12-23T18:40:00.000Z', updatedAt: '2026-12-23T18:40:00.000Z',
+  },
+  {
+    id: 'FE-1045', userId: 'u1', customerName: 'Aziz Karimov', phone: '+998 90 123 45 67',
+    address: 'Amir Temur Avenue 14, Tashkent', items: [
+      { productId: 'p17', name: 'Philadelphia Roll', price: 115000, quantity: 1, image: img('1579871494447-9811cf80d66c') },
+    ],
+    subtotal: 115000, discount: 0, deliveryFee: 18000, total: 133000, cashbackEarned: 6650,
+    promoCode: '', paymentMethod: 'card', status: 'Delivered', createdAt: '2026-12-21T19:20:00.000Z', updatedAt: '2026-12-21T20:05:00.000Z',
+  },
+  {
+    id: 'FE-1046', userId: 'u3', customerName: 'Malika Tursunova', phone: '+998 93 456 78 90',
+    address: 'Yunusabad District 12, Tashkent', items: [
+      { productId: 'p25', name: 'Chocolate Cake', price: 39000, quantity: 1, image: img('1578985545062-69928b1d9587') },
+      { productId: 'p24', name: 'Cappuccino', price: 26000, quantity: 2, image: img('1509042239860-f550ce710b93') },
+    ],
+    subtotal: 91000, discount: 0, deliveryFee: 8000, total: 99000, cashbackEarned: 4950,
+    promoCode: '', paymentMethod: 'card', status: 'Delivered', createdAt: '2026-12-19T16:00:00.000Z', updatedAt: '2026-12-19T16:30:00.000Z',
+  },
+]
